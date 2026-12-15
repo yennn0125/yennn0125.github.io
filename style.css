@@ -1,0 +1,62 @@
+
+/* 整個網頁的背景 */
+body {
+    background-color: #a9e8f5;
+    font-family: Arial, sans-serif;
+    text-align: center;
+    margin: 0;
+    padding: 30px;
+}
+
+/* 主要內容區域 */
+.container {
+    max-width: 600px;
+    margin: auto;
+    background-color: white;
+    padding: 25px;
+    border-radius: 20px;
+}
+
+/* 主標題 */
+h1 {
+    color: #e6a800;
+}
+
+/* 梗圖顯示區 */
+.meme-box {
+    background-color: #fff4bd;
+    padding: 20px;
+    border-radius: 15px;
+    margin: 20px 0;
+}
+
+/* 梗圖圖片 */
+img {
+    width: 100%;
+    max-width: 400px;
+    border-radius: 10px;
+}
+
+/* 抽選按鈕 */
+button {
+    background-color: #ffd84d;
+    border: none;
+    padding: 15px 30px;
+    border-radius: 30px;
+    font-size: 18px;
+    cursor: pointer;
+}
+
+/* 滑鼠移到按鈕時 */
+button:hover {
+    background-color: #ffbd35;
+}
+
+/* 遊戲規則 */
+.rules {
+    background-color: #e8f8fc;
+    padding: 15px;
+    border-radius: 15px;
+    margin-top: 30px;
+    text-align: left;
+}
