@@ -1,62 +1,189 @@
 
-/* 整個網頁的背景 */
+/* 全部網頁的基本設定 */
+* {
+    box-sizing: border-box;
+}
+
 body {
-    background-color: #a9e8f5;
+    background: linear-gradient(#9be7f5, #e0faff);
     font-family: Arial, sans-serif;
     text-align: center;
     margin: 0;
-    padding: 30px;
+    color: #31566a;
 }
 
-/* 主要內容區域 */
+/* 網頁標題 */
+header {
+    background-color: #ffe36e;
+    padding: 30px 15px;
+    border-bottom: 5px solid #f4c943;
+}
+
+header h1 {
+    color: #e69b00;
+    font-size: 30px;
+}
+
+/* 主要內容 */
 .container {
-    max-width: 600px;
-    margin: auto;
+    max-width: 750px;
+    margin: 30px auto;
+    padding: 15px;
+}
+
+/* 各個區塊共用樣式 */
+section {
     background-color: white;
     padding: 25px;
+    margin-bottom: 25px;
     border-radius: 20px;
+    box-shadow: 0 5px 12px #75b9c755;
 }
 
-/* 主標題 */
-h1 {
-    color: #e6a800;
-}
-
-/* 梗圖顯示區 */
-.meme-box {
-    background-color: #fff4bd;
-    padding: 20px;
+/* 抽選結果 */
+.result {
+    background-color: #fff6c9;
+    padding: 25px;
     border-radius: 15px;
     margin: 20px 0;
+    min-height: 200px;
 }
 
-/* 梗圖圖片 */
-img {
-    width: 100%;
-    max-width: 400px;
-    border-radius: 10px;
+/* 梗圖圖示 */
+.meme-emoji {
+    font-size: 65px;
+    margin: 10px;
 }
 
 /* 抽選按鈕 */
 button {
     background-color: #ffd84d;
+    color: #765000;
     border: none;
-    padding: 15px 30px;
     border-radius: 30px;
-    font-size: 18px;
+    padding: 15px 40px;
+    font-size: 20px;
+    font-weight: bold;
     cursor: pointer;
+    transition: 0.3s;
 }
 
-/* 滑鼠移到按鈕時 */
 button:hover {
     background-color: #ffbd35;
+    transform: scale(1.05);
 }
 
-/* 遊戲規則 */
-.rules {
+button:disabled {
+    background-color: #cccccc;
+    cursor: not-allowed;
+    transform: none;
+}
+
+/* 抽選動畫 */
+.shake {
+    animation: shake 0.5s;
+}
+
+@keyframes shake {
+    0% { transform: rotate(0deg); }
+    25% { transform: rotate(5deg); }
+    50% { transform: rotate(-5deg); }
+    75% { transform: rotate(5deg); }
+    100% { transform: rotate(0deg); }
+}
+
+/* 統計區 */
+.stats {
+    display: flex;
+    justify-content: space-around;
+    gap: 15px;
+}
+
+.stats div {
+    flex: 1;
     background-color: #e8f8fc;
     padding: 15px;
     border-radius: 15px;
-    margin-top: 30px;
+}
+
+.stats p {
+    font-size: 25px;
+    font-weight: bold;
+}
+
+/* 收藏圖鑑 */
+.collection-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+    margin-top: 20px;
+}
+
+.collection-item {
+    background-color: #e8f8fc;
+    padding: 15px 5px;
+    border-radius: 12px;
+    font-size: 14px;
+}
+
+.locked {
+    opacity: 0.45;
+    background-color: #dddddd;
+}
+
+/* 稀有度顏色 */
+.N {
+    color: #777777;
+}
+
+.R {
+    color: #2875d0;
+}
+
+.SR {
+    color: #923bd1;
+}
+
+.SSR {
+    color: #d89c00;
+    font-weight: bold;
+}
+
+/* 抽選紀錄 */
+.history ul {
     text-align: left;
+    line-height: 2;
+}
+
+/* 規則區 */
+.rules {
+    background-color: #fff9dc;
+    text-align: left;
+    line-height: 1.8;
+}
+
+/* 頁尾 */
+footer {
+    padding: 20px;
+    color: #52899b;
+}
+
+/* 手機版排版 */
+@media (max-width: 500px) {
+
+    header h1 {
+        font-size: 23px;
+    }
+
+    .stats {
+        flex-direction: column;
+    }
+
+    .collection-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    button {
+        width: 100%;
+    }
 }
