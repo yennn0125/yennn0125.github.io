@@ -4,42 +4,96 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>海綿寶寶梗圖抽選器</title>
+    <title>SpongeBob Meme Gacha</title>
     <link rel="stylesheet" href="style.css">
 </head>
 
 <body>
 
-    <div class="container">
+    <header>
+        <h1>🧽 SpongeBob Meme Gacha</h1>
+        <p>海綿寶寶迷因研究所</p>
+        <p>今天的你，會抽到什麼迷因呢？</p>
+    </header>
 
-        <h1> SpongeBob Meme Box</h1>
-        <p>海綿寶寶梗圖抽選器</p>
+    <main class="container">
 
-        <div class="meme-box">
-            <h2 id="meme-title">今天的命運梗圖是？</h2>
+        <!-- 抽選區域 -->
+        <section class="gacha-box">
+            <h2>🎲 今日迷因抽選</h2>
 
-            <img id="meme-image"
-                 src="https://placehold.co/400x300?text=Meme"
-                 alt="梗圖">
+            <div id="result" class="result">
+                <div id="meme-emoji" class="meme-emoji">🧽</div>
+                <h2 id="meme-title">準備好抽選了嗎？</h2>
+                <p id="meme-rarity">等待抽選</p>
+                <p id="meme-description">
+                    按下按鈕，看看今天的運氣！
+                </p>
+            </div>
 
-            <p id="meme-description">
-                按下按鈕，抽出你的今日迷因！
-            </p>
-        </div>
+            <button id="draw-button">
+                🎁 抽選一次！
+            </button>
 
-        <button onclick="drawMeme()">🎲 抽選梗圖！</button>
+            <p id="draw-message"></p>
+        </section>
 
-        <div class="rules">
-            <h3> 遊戲規則</h3>
-            <p>1. 按下抽選按鈕。</p>
-            <p>2. 系統會隨機抽出一張梗圖。</p>
-            <p>3. 每次抽選都有不同的可能性。</p>
-            <p>4. 可以重複抽選，直到找到喜歡的梗圖！</p>
-        </div>
+        <!-- 抽選統計 -->
+        <section class="stats">
+            <div>
+                <h3>🎯 抽選次數</h3>
+                <p id="total-count">0</p>
+            </div>
 
-    </div>
+            <div>
+                <h3>📖 已收集</h3>
+                <p id="collection-count">0 / 12</p>
+            </div>
+        </section>
+
+        <!-- 收藏圖鑑 -->
+        <section class="collection">
+            <h2>📚 我的迷因圖鑑</h2>
+            <p>抽到的梗圖就會自動解鎖！</p>
+            <div id="collection-list" class="collection-grid">
+            </div>
+        </section>
+
+        <!-- 抽選紀錄 -->
+        <section class="history">
+            <h2>🕒 最近抽選紀錄</h2>
+            <ul id="history-list">
+                <li>還沒有抽選紀錄喔！</li>
+            </ul>
+        </section>
+
+        <!-- 稀有度說明 -->
+        <section class="rarity">
+            <h2>⭐ 稀有度機率</h2>
+            <p>⚪ N 普通：55%</p>
+            <p>🔵 R 稀有：25%</p>
+            <p>🟣 SR 超稀有：15%</p>
+            <p>🟡 SSR 傳說：5%</p>
+        </section>
+
+        <!-- 遊戲規則 -->
+        <section class="rules">
+            <h2>📌 遊戲規則</h2>
+            <p>1. 點擊「抽選一次」即可獲得一張迷因。</p>
+            <p>2. 每次抽選都會隨機決定稀有度。</p>
+            <p>3. 稀有度越高，抽中的機率越低。</p>
+            <p>4. 抽過的迷因會自動加入收藏圖鑑。</p>
+            <p>5. 重複抽到的迷因也會計入抽選次數。</p>
+            <p>6. 努力收集全部迷因吧！</p>
+        </section>
+
+    </main>
+
+    <footer>
+        <p>Made for SpongeBob Meme Lovers 🫧</p>
+    </footer>
 
     <script src="script.js"></script>
+
 </body>
 </html>
-
