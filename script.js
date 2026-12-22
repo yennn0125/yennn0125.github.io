@@ -5,7 +5,7 @@
 
 const username = "yennn0125";
 const repository = "yennn0125.github.io";
-const folder = "images";
+const folder = "image";
 
 
 // ==============================
