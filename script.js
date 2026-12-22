@@ -1,95 +1,22 @@
 
 // ==============================
-// 1. 建立迷因資料
+// 1. GitHub 設定
 // ==============================
 
-const memes = [
-
-    // N 普通
-    {
-        title: "海綿寶寶：日常崩潰",
-        emoji: "🧽",
-        rarity: "N",
-        description: "當你發現作業還沒寫完。",
-    },
-    {
-        title: "派大星：大腦放空",
-        emoji: "⭐",
-        rarity: "N",
-        description: "老師上課講到第三章的我。",
-    },
-    {
-        title: "章魚哥：不想上班",
-        emoji: "🐙",
-        rarity: "N",
-        description: "星期一早上起床的心情。",
-    },
-
-    // R 稀有
-    {
-        title: "海綿寶寶：震驚",
-        emoji: "😱",
-        rarity: "R",
-        description: "當你看到考試成績。",
-    },
-    {
-        title: "派大星：問號人生",
-        emoji: "❓",
-        rarity: "R",
-        description: "當老師說這題很簡單。",
-    },
-    {
-        title: "珊迪：認真模式",
-        emoji: "🐿️",
-        rarity: "R",
-        description: "終於決定開始讀書的我。",
-    },
-
-    // SR 超稀有
-    {
-        title: "蟹老闆：金錢至上",
-        emoji: "🦀",
-        rarity: "SR",
-        description: "看到購物車結帳金額。",
-    },
-    {
-        title: "章魚哥：厭世巔峰",
-        emoji: "😑",
-        rarity: "SR",
-        description: "當朋友又問了一個笨問題。",
-    },
-    {
-        title: "海綿寶寶：精神滿滿",
-        emoji: "✨",
-        rarity: "SR",
-        description: "考完試終於放假了！",
-    },
-
-    // SSR 傳說
-    {
-        title: "派大星：宇宙級智慧",
-        emoji: "🌌",
-        rarity: "SSR",
-        description: "突然理解了人生的真諦。",
-    },
-    {
-        title: "海綿寶寶：傳說中的神",
-        emoji: "👑",
-        rarity: "SSR",
-        description: "今天的運氣簡直無敵！",
-    },
-    {
-        title: "章魚哥：究極快樂",
-        emoji: "🏆",
-        rarity: "SSR",
-        description: "發現明天竟然不用上課！",
-    }
-
-];
+const username = "yennn0125";
+const repository = "yennn0125.github.io";
+const folder = "images";
 
 
 // ==============================
-// 2. 設定稀有度機率
+// 2. 建立迷因資料
+// ==============================
+
+let memes = [];
+
+
+// ==============================
+// 3. 設定稀有度機率
 // ==============================
 
 const rarityRates = [
@@ -101,24 +28,21 @@ const rarityRates = [
 
 
 // ==============================
-// 3. 建立遊戲資料
+// 4. 建立遊戲資料
 // ==============================
 
 let totalCount = 0;
-
 let collection = [];
-
 let history = [];
 
 
 // ==============================
-// 4. 隨機決定稀有度
+// 5. 隨機決定稀有度
 // ==============================
 
 function getRandomRarity() {
 
     let random = Math.random() * 100;
-
     let sum = 0;
 
     for (let item of rarityRates) {
@@ -128,74 +52,154 @@ function getRandomRarity() {
         if (random < sum) {
             return item.rarity;
         }
-
     }
 
+    return "N";
 }
 
 
 // ==============================
-// 5. 執行抽選
+// 6. 自動讀取 GitHub 圖片
+// ==============================
+
+async function loadMemes() {
+
+    const button = document.getElementById("draw-button");
+    const message = document.getElementById("draw-message");
+
+    button.disabled = true;
+    button.textContent = "圖片載入中...";
+
+    const apiURL =
+        `https://api.github.com/repos/${username}/${repository}/contents/${folder}?ref=main`;
+
+    try {
+
+        const response = await fetch(apiURL);
+
+        if (!response.ok) {
+            throw new Error("GitHub API 讀取失敗：" + response.status);
+        }
+
+        const files = await response.json();
+
+        // 找出所有圖片
+        const imageFiles = files.filter(function(file) {
+
+            return file.type === "file" &&
+                /\.(jpg|jpeg|png|gif|webp)$/i.test(file.name);
+
+        });
+
+        // 自動建立迷因資料
+        memes = imageFiles.map(function(file, index) {
+
+            const title = file.name.replace(/\.[^/.]+$/, "")
+                .replace(/[_-]/g, " ");
+
+            return {
+                id: file.sha || file.path || String(index),
+                title: title,
+                image: file.download_url,
+                emoji: "🧽",
+                rarity: getRandomRarity(),
+                description: "今天抽到的神秘海綿寶寶迷因！"
+            };
+
+        });
+
+        if (memes.length === 0) {
+            throw new Error("images 資料夾裡沒有圖片！");
+        }
+
+        // 啟動抽選
+        button.disabled = false;
+        button.textContent = "🎁 抽選一次！";
+
+        message.textContent =
+            `成功載入 ${memes.length} 張迷因！`;
+
+        updateCollection();
+
+    } catch (error) {
+
+        console.error(error);
+
+        message.textContent =
+            "圖片載入失敗，請檢查 GitHub 設定！";
+
+        button.textContent = "載入失敗";
+    }
+}
+
+
+// ==============================
+// 7. 執行抽選
 // ==============================
 
 function drawMeme() {
 
-    const button = document.getElementById("draw-button");
+    if (memes.length === 0) {
+        return;
+    }
 
+    const button = document.getElementById("draw-button");
     const result = document.getElementById("result");
 
-    // 防止連續點擊
     button.disabled = true;
 
-    // 播放動畫
     result.classList.add("shake");
 
     document.getElementById("draw-message").textContent =
         "正在抽選中......";
 
-    // 延遲顯示結果
     setTimeout(function() {
 
         // 決定稀有度
         let rarity = getRandomRarity();
 
-        // 找出符合稀有度的迷因
+        // 找出符合稀有度的圖片
         let possibleMemes = memes.filter(function(meme) {
             return meme.rarity === rarity;
         });
 
-        // 隨機選擇一張
+        // 如果該稀有度沒有圖片，就從全部圖片中抽
+        if (possibleMemes.length === 0) {
+            possibleMemes = memes;
+        }
+
+        // 隨機抽出圖片
         let randomIndex = Math.floor(
             Math.random() * possibleMemes.length
         );
 
         let selectedMeme = possibleMemes[randomIndex];
 
-        // 更新畫面
-        showResult(selectedMeme);
+        // 顯示結果
+        showResult(selectedMeme, rarity);
 
-        // 更新統計
+        // 更新抽選次數
         totalCount++;
 
         document.getElementById("total-count").textContent =
             totalCount;
 
         // 加入收藏
-        if (!collection.includes(selectedMeme.title)) {
-            collection.push(selectedMeme.title);
+        if (!collection.includes(selectedMeme.id)) {
+            collection.push(selectedMeme.id);
         }
 
-        // 更新圖鑑
         updateCollection();
 
-        // 更新紀錄
-        updateHistory(selectedMeme);
+        // 記錄本次抽選稀有度
+        updateHistory({
+            ...selectedMeme,
+            rarity: rarity
+        });
 
-        // 顯示提示
         document.getElementById("draw-message").textContent =
             "恭喜抽到：" + selectedMeme.title + "！";
 
-        // 移除動畫
         result.classList.remove("shake");
 
         button.disabled = false;
@@ -206,31 +210,43 @@ function drawMeme() {
 
 
 // ==============================
-// 6. 顯示抽選結果
+// 8. 顯示抽選結果
 // ==============================
 
-function showResult(meme) {
+function showResult(meme, rarity) {
 
-    document.getElementById("meme-emoji").textContent =
-        meme.emoji;
+    const image = document.getElementById("meme-image");
+    const emoji = document.getElementById("meme-emoji");
+
+    // 顯示圖片
+    image.src = meme.image;
+    image.alt = meme.title;
+    image.style.display = "block";
+
+    // 圖片載入時隱藏表情符號
+    emoji.style.display = "none";
+
+    image.onerror = function() {
+        image.style.display = "none";
+        emoji.style.display = "block";
+    };
 
     document.getElementById("meme-title").textContent =
         meme.title;
 
     document.getElementById("meme-rarity").textContent =
-        "稀有度：" + meme.rarity;
+        "稀有度：" + rarity;
 
     document.getElementById("meme-rarity").className =
-        meme.rarity;
+        rarity;
 
     document.getElementById("meme-description").textContent =
         meme.description;
-
 }
 
 
 // ==============================
-// 7. 更新收藏圖鑑
+// 9. 更新收藏圖鑑
 // ==============================
 
 function updateCollection() {
@@ -245,20 +261,35 @@ function updateCollection() {
 
         item.className = "collection-item";
 
-        if (collection.includes(meme.title)) {
+        if (collection.includes(meme.id)) {
 
-            item.innerHTML =
-                meme.emoji + "<br>" +
-                meme.title + "<br>" +
-                '<span class="' + meme.rarity + '">' +
-                meme.rarity + "</span>";
+            // 已解鎖
+            const img = document.createElement("img");
+
+            img.src = meme.image;
+            img.alt = meme.title;
+            img.className = "collection-image";
+
+            const title = document.createElement("p");
+
+            title.textContent = meme.title;
+
+            const rarity = document.createElement("span");
+
+            rarity.className = meme.rarity;
+            rarity.textContent = meme.rarity;
+
+            item.appendChild(img);
+            item.appendChild(title);
+            item.appendChild(rarity);
 
         } else {
 
+            // 尚未解鎖
             item.classList.add("locked");
 
-            item.innerHTML = "🔒<br>尚未解鎖";
-
+            item.innerHTML =
+                "🔒<br>尚未解鎖";
         }
 
         list.appendChild(item);
@@ -267,19 +298,17 @@ function updateCollection() {
 
     document.getElementById("collection-count").textContent =
         collection.length + " / " + memes.length;
-
 }
 
 
 // ==============================
-// 8. 更新抽選紀錄
+// 10. 更新抽選紀錄
 // ==============================
 
 function updateHistory(meme) {
 
     history.unshift(meme);
 
-    // 只保留最近 8 次
     if (history.length > 8) {
         history.pop();
     }
@@ -293,9 +322,11 @@ function updateHistory(meme) {
         let li = document.createElement("li");
 
         li.textContent =
-            item.emoji + " " +
-            item.title + " (" +
-            item.rarity + ")";
+            "🧽 " +
+            item.title +
+            " (" +
+            item.rarity +
+            ")";
 
         list.appendChild(li);
 
@@ -305,11 +336,12 @@ function updateHistory(meme) {
 
 
 // ==============================
-// 9. 啟動遊戲
+// 11. 啟動遊戲
 // ==============================
 
 document.getElementById("draw-button")
     .addEventListener("click", drawMeme);
 
-// 一開始先顯示未解鎖圖鑑
 updateCollection();
+
+loadMemes();
